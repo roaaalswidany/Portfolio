@@ -1,0 +1,8 @@
+.site-footer { width: min(1160px, calc(100% - 80px)); margin-inline: auto; padding: 30px 0 36px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); }
+.site-footer > div { display: flex; align-items: center; gap: 15px; }
+.site-footer > div > span { color: var(--text); font: 20px var(--mono); }
+.footer-dot { color: var(--accent); }
+.site-footer p { font-size: 11px; }
+.site-footer small,.site-footer > a { font: 9px var(--mono); letter-spacing: .08em; }
+.site-footer > a { color: var(--accent); }
+@media(max-width:650px) { .site-footer { width: calc(100% - 40px); flex-wrap: wrap; } .site-footer small { order: 3; width: 100%; } }

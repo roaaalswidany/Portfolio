@@ -1,20 +1,67 @@
-import React from "react";
-import Hero from "../Components/Hero/Hero";
-import About from "./About";
-import Education from "./Education";
-import Projects from "./Projects";
-import Contact from "./Contact";
+import "./Home.css";
 
-const Home = () => {
-  return (
-    <div>
-      <Hero />
-      <About />
-      <Education />
-      <Projects />
-      <Contact />
-    </div>
-  );
+const copy={
+ en:{
+  nav:"SOFTWARE ENGINEER · FULL STACK · DEVOPS · QA",
+  title:<>Engineering<br/><em>that delivers.</em></>,
+  intro:"I'm Roaa Alswidany — a software engineer working across full-stack development, DevOps practices, and software quality. I build practical products, understand how systems behave, and care about what happens after the code is written.",
+  work:"Explore selected work",cv:"Download CV",availability:"OPEN TO JUNIOR & INTERNSHIP OPPORTUNITIES",
+  aboutK:"01 / PROFILE",aboutH:"I look at the product, not just the screen.",aboutP:"My work spans frontend and backend development, database-backed applications, deployment workflows, and hands-on quality assurance. I enjoy turning requirements into clear technical decisions, then validating that the result works for real users.",
+  capK:"02 / CAPABILITIES",capH:"How I contribute",caps:[["01","Full-stack development","React · Next.js · TypeScript · Node.js · Express · Prisma · PostgreSQL"],["02","DevOps & delivery","Docker · Linux · Git · GitHub Actions · CI/CD · Deployment"],["03","Quality engineering","Manual testing · Test scenarios · API testing · SQL · UX review · Bug reporting"]],
+  workK:"03 / SELECTED WORK",workH:"Projects with real engineering behind them.",featured:"FEATURED PROJECT",
+  edu:"An integrated learning and certified freelance platform. Built around role-based access, course workflows, assessments, certificates, real-time communication, and file storage.",task:"A deployed full-stack task manager with JWT authentication, CRUD workflows, PostgreSQL persistence, Docker Compose, health checks, automated tests, and GitHub Actions CI.",
+  repo:"SOURCE CODE",live:"LIVE APPLICATION",moreK:"04 / ADDITIONAL PROJECTS",moreH:"More work from my development journey.",extras:[["Dashboard with TypeScript","React ? TypeScript ? Firebase ? CRUD ? Authentication","An e-commerce admin dashboard with authentication, product management, dark mode, notifications, and chat.","https://dashboard-typescript-2w6f.vercel.app/","https://github.com/roaaalswidany/dashboard-typescript"],["EduPress ? Next.js","Next.js ? TypeScript ? Tailwind CSS ? Redux","An educational platform featuring course browsing, authentication, centralized state management, and pagination.","https://edu-press-next-js.vercel.app/","https://github.com/roaaalswidany/EduPress-next.js"],["Dashboard ? React","React ? React Router ? JavaScript ? CSS","An admin dashboard with authentication flows and product management operations.","https://roaaalswidany.github.io/Dashboard/","https://github.com/roaaalswidany/Dashboard"],["Cozy","HTML ? CSS ? JavaScript","A responsive shopping interface with product search, cart management, quantity controls, and offers.","https://roaaalswidany.github.io/project-3/","https://github.com/roaaalswidany/project-3"],["Manage Posts","HTML ? CSS ? JavaScript","A post management interface supporting create, edit, delete, and automatic saving.","https://roaaalswidany.github.io/project-4/","https://github.com/roaaalswidany/project-4"],["EduPress ? Frontend","HTML ? CSS ? Bootstrap ? JavaScript","A responsive educational platform concept for exploring courses, viewing details, and browsing learning content.","https://roaaalswidany.github.io/project-1/","https://github.com/roaaalswidany/project-1"],["Demo Site","HTML ? CSS ? JavaScript","An interactive website with lighting settings, text color customization, and a visual gallery.","https://roaaalswidany.github.io/project-2/","https://github.com/roaaalswidany/project-2"],["Blog","React ? React Router ? JavaScript ? CSS","A React blog interface with navigation between pages and user authentication screens.","","https://github.com/roaaalswidany/project-5"]],
+  expK:"05 / EXPERIENCE",expH:"Experience & contribution",roles:[
+   ["2026 — PRESENT","HASHTAG","QA Testing & Product Experience Review","Reviewed admin and client portal workflows, tested functional behavior, documented visible issues with evidence, and prepared UX improvement recommendations. Work included dashboard counters, invitations, client journeys, and accessibility observations.","QA / PRODUCT"],
+   ["2026 — PRESENT","SHARAFAI","Research & Expert Acquisition Team Lead","Coordinate expert research and outreach, support technical learning initiatives, and help connect technical talent with educational opportunities.","VOLUNTEER LEADERSHIP"],
+   ["2025 — 2026","FULL-STACK DEVELOPMENT","Training & independent projects","Built web applications using React, Next.js, TypeScript, Node.js, and relational databases; practiced testing, deployment, and collaborative development workflows.","TRAINING / PROJECTS"],
+   ["2024 — 2025","VICA","Frontend Development Trainee","Hands-on training in responsive interfaces, JavaScript, React, Tailwind CSS, Git, and translating designs into working web pages.","TRAINING"]
+  ],
+  qaK:"06 / CASE STUDY",qaH:"Quality is part of the product.",qaP:"At Hashtag, I approached the platform as a connected product: checking user journeys, comparing interface behavior with system feedback, identifying inconsistencies, and documenting issues clearly for the team. The case study will present anonymized examples and the testing approach without exposing client data.",qaTag:"ANONYMIZED QA CASE STUDY",
+  eduK:"07 / EDUCATION",eduH:"Information Engineering",eduP:"IUST · Information Technology / Information Engineering · 2022 — Present",
+  contactK:"08 / CONTACT",contactH:"Have a meaningful problem to solve?",contactP:"I'm open to junior roles, internships, QA and development opportunities, and thoughtful collaborations.",contactBtn:"Let's talk"
+ },
+ ar:{
+  nav:"مهندسة برمجيات · FULL STACK · DEVOPS · QA",
+  title:<>هندسة برمجية<br/><em>تصنع فرقاً.</em></>,
+  intro:"أنا رؤى السويداني، مهندسة برمجيات أعمل في تطوير Full Stack وممارسات DevOps وجودة البرمجيات. أبني منتجات عملية، وأفهم سلوك الأنظمة، وأهتم بما يحدث بعد كتابة الكود.",
+  work:"استكشف المشاريع",cv:"تحميل السيرة الذاتية",availability:"متاحة لفرص Junior والتدريب",
+  aboutK:"01 / نبذة",aboutH:"أنظر إلى المنتج كاملاً، لا إلى الشاشة فقط.",aboutP:"يمتد عملي بين تطوير الواجهات والخلفية، والتطبيقات المرتبطة بقواعد البيانات، وسير عمل النشر، والاختبار العملي وضمان الجودة. أستمتع بتحويل المتطلبات إلى قرارات تقنية واضحة، ثم التحقق من أن النتيجة تعمل فعلياً للمستخدم.",
+  capK:"02 / مجالات المساهمة",capH:"كيف أضيف قيمة",caps:[["01","تطوير Full Stack","React · Next.js · TypeScript · Node.js · Express · Prisma · PostgreSQL"],["02","DevOps والنشر","Docker · Linux · Git · GitHub Actions · CI/CD · Deployment"],["03","هندسة الجودة","اختبار يدوي · سيناريوهات اختبار · API Testing · SQL · مراجعة UX · توثيق الأخطاء"]],
+  workK:"03 / مشاريع مختارة",workH:"مشاريع وراءها عمل هندسي حقيقي.",featured:"مشروع رئيسي",
+  edu:"منصة متكاملة للتعلم والعمل الحر الموثّق، مبنية حول الصلاحيات حسب الأدوار وإدارة الدورات والتقييمات والشهادات والتواصل الفوري وتخزين الملفات.",task:"تطبيق متكامل منشور لإدارة المهام، يتضمن مصادقة JWT وعمليات CRUD وقاعدة PostgreSQL وDocker Compose وفحوصات الصحة والاختبارات وGitHub Actions CI.",
+  repo:"المستودع البرمجي",live:"التطبيق المباشر",moreK:"04 / مشاريع إضافية",moreH:"محطات أخرى من رحلتي البرمجية.",extras:[["Dashboard with TypeScript","React ? TypeScript ? Firebase ? CRUD ? Authentication","???? ????? ????? ???????? ????? ???????? ?????? ???????? ?????? ?????? ?????????? ?????????.","https://dashboard-typescript-2w6f.vercel.app/","https://github.com/roaaalswidany/dashboard-typescript"],["EduPress ? Next.js","Next.js ? TypeScript ? Tailwind CSS ? Redux","???? ??????? ???????? ???????? ????? ???????? ?????? ?????? ???????? ?????? ???????.","https://edu-press-next-js.vercel.app/","https://github.com/roaaalswidany/EduPress-next.js"],["Dashboard ? React","React ? React Router ? JavaScript ? CSS","???? ???? ????? ?????? ???????? ??????? ????? ????????.","https://roaaalswidany.github.io/Dashboard/","https://github.com/roaaalswidany/Dashboard"],["Cozy","HTML ? CSS ? JavaScript","????? ???? ??????? ????? ????? ?? ???????? ?????? ????? ???????? ???????.","https://roaaalswidany.github.io/project-3/","https://github.com/roaaalswidany/project-3"],["Manage Posts","HTML ? CSS ? JavaScript","????? ?????? ????????? ???? ??????? ???????? ?????? ?????? ????????.","https://roaaalswidany.github.io/project-4/","https://github.com/roaaalswidany/project-4"],["EduPress ? Frontend","HTML ? CSS ? Bootstrap ? JavaScript","????? ??????? ??????? ???????? ??????? ???????? ??? ???????? ???????? ????????.","https://roaaalswidany.github.io/project-1/","https://github.com/roaaalswidany/project-1"],["Demo Site","HTML ? CSS ? JavaScript","???? ?????? ???? ?????? ???????? ??????? ?????? ?????? ???????? ???? ????.","https://roaaalswidany.github.io/project-2/","https://github.com/roaaalswidany/project-2"],["Blog","React ? React Router ? JavaScript ? CSS","????? ????? ????? ???????? React? ????? ?????? ??? ??????? ?????? ????? ?????? ?????? ??????.","","https://github.com/roaaalswidany/project-5"]],
+  expK:"05 / الخبرة",expH:"الخبرة والمساهمة",roles:[
+   ["2026 — الآن","HASHTAG","اختبار QA ومراجعة تجربة المنتج","مراجعة تدفقات لوحة الإدارة وبوابة العملاء، واختبار السلوك الوظيفي، وتوثيق المشكلات الظاهرة بالأدلة، وإعداد توصيات تحسين UX. شمل العمل عدادات لوحة التحكم والدعوات ورحلات العملاء وملاحظات إمكانية الوصول.","QA / PRODUCT"],
+   ["2026 — الآن","SHARAFAI","قائدة فريق البحث واستقطاب الخبراء","تنسيق البحث عن الخبراء والتواصل معهم، ودعم المبادرات التعليمية التقنية، والمساهمة في ربط المواهب التقنية بالفرص التعليمية.","قيادة تطوعية"],
+   ["2025 — 2026","تطوير FULL STACK","تدريب ومشاريع مستقلة","بناء تطبيقات باستخدام React وNext.js وTypeScript وNode.js وقواعد البيانات العلائقية، وتطبيق الاختبار والنشر وسير العمل التعاوني.","تدريب / مشاريع"],
+   ["2024 — 2025","VICA","متدربة تطوير واجهات أمامية","تدريب عملي على الواجهات المتجاوبة وJavaScript وReact وTailwind CSS وGit وتحويل التصاميم إلى صفحات ويب عملية.","تدريب"]
+  ],
+  qaK:"06 / دراسة حالة",qaH:"الجودة جزء من المنتج.",qaP:"في Hashtag تعاملت مع المنصة كمنتج مترابط: مراجعة رحلات المستخدم، ومقارنة سلوك الواجهة مع استجابة النظام، واكتشاف التناقضات، وتوثيق المشكلات بوضوح للفريق. ستعرض دراسة الحالة أمثلة منقّحة ومنهجية الاختبار دون كشف بيانات العميل.",qaTag:"دراسة حالة QA مجهولة الهوية",
+  eduK:"07 / التعليم",eduH:"هندسة المعلوماتية",eduP:"الجامعة الدولية الخاصة للعلوم والتكنولوجيا · هندسة المعلوماتية · 2022 — مستمر",
+  contactK:"08 / تواصل",contactH:"هل لديك مشكلة تستحق حلاً جيداً؟",contactP:"منفتحة على فرص Junior والتدريب وفرص QA والتطوير والتعاونات الجادة.",contactBtn:"لنتحدث"
+ }
 };
 
-export default Home;
+function LinkArrow({href,children}){return <a className="text-link" href={href} target="_blank" rel="noreferrer">{children} <span>↗</span></a>}
+
+export default function Home({language}){
+ const t=copy[language],ar=language==="ar";
+ return <div className="portfolio-page" id="top">
+  <section className="hero section-shell">
+   <div className="hero-main"><p className="eyebrow"><i/>{t.nav}</p><h1>{t.title}</h1><p className="hero-intro">{t.intro}</p><div className="hero-actions"><a className="button primary" href="#work">{t.work}<span>↗</span></a><a className="button secondary" href="/cv.pdf" download>{t.cv}<span>↓</span></a></div><p className="hero-availability"><i/>{t.availability}</p></div>
+   <aside className="hero-aside"><div className="aside-index">ROAA ALSWIDANY <span>PORTFOLIO / 2026</span></div><div className="aside-rule"/><p className="aside-caption">{ar?"أبني. أختبر. أحسّن.":"BUILD. TEST. IMPROVE."}</p><div className="aside-bottom"><span>01—08</span><span>SYRIA · REMOTE</span></div></aside>
+  </section>
+  <section className="section-shell section-block" id="about"><p className="section-label">{t.aboutK}</p><div className="split-heading"><h2>{t.aboutH}</h2><p>{t.aboutP}</p></div></section>
+  <section className="section-shell section-block" id="capabilities"><p className="section-label">{t.capK}</p><h2 className="section-title">{t.capH}</h2><div className="cap-grid">{t.caps.map(([n,h,p])=><article className="cap-card" key={n}><span>{n} / 03</span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
+  <section className="section-shell section-block" id="work"><p className="section-label">{t.workK}</p><h2 className="section-title">{t.workH}</h2><div className="featured-projects">
+   <article className="featured-card"><div className="featured-meta"><span>01</span><span>{t.featured}</span></div><div className="featured-content"><p className="project-kind">LEARNING PLATFORM / MARKETPLACE</p><h3>EduSpark</h3><p>{t.edu}</p><div className="chips"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Socket.io</span><span>MinIO</span></div><div className="project-actions"><LinkArrow href="https://github.com/roaaalswidany/EduSpark-WorkSpace.git">{t.repo}</LinkArrow></div></div><div className="project-monogram edu-mark"><b>ES<span>.</span></b><small>LEARN / CREATE / GROW</small></div></article>
+   <article className="featured-card"><div className="featured-meta"><span>02</span><span>{t.featured}</span></div><div className="featured-content"><p className="project-kind">FULL-STACK APPLICATION / DEVOPS</p><h3>TaskFlow</h3><p>{t.task}</p><div className="chips"><span>Next.js</span><span>Express</span><span>TypeScript</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span></div><div className="project-actions"><LinkArrow href="https://github.com/roaaalswidany/taskflow-api">{t.repo}</LinkArrow><LinkArrow href="https://taskflow-frontend-sable-kappa.vercel.app/">{t.live}</LinkArrow></div></div><div className="project-monogram task-mark"><b>TF<span>.</span></b><small>PLAN / TRACK / SHIP</small></div></article>
+  </div></section>
+  <section className="section-shell section-block" id="more-projects"><p className="section-label">{t.moreK}</p><h2 className="section-title">{t.moreH}</h2><div className="extra-grid">{t.extras.map(([name,stack,desc,live,repo],i)=><article className="extra-card" key={name}><div className="extra-number">0{i+3} / ARCHIVE</div><h3>{name}</h3><p>{desc}</p><div className="extra-stack">{stack}</div><div className="project-actions">{live && <LinkArrow href={live}>{t.live}</LinkArrow>}<LinkArrow href={repo}>{t.repo}</LinkArrow></div></article>)}</div><p className="development-note">{ar?"مشروع Social Media قيد التطوير، وسيُضاف بعد اكتمال الواجهات والوظائف الأساسية.":"Social Media is in development and will be added once its core interface and functionality are complete."}</p></section>
+  <section className="section-shell section-block" id="experience"><p className="section-label">{t.expK}</p><h2 className="section-title">{t.expH}</h2><div className="experience-list">{t.roles.map(([date,company,role,desc,tag],i)=><article className="experience-row" key={company}><span className="experience-date">{date}</span><div className="experience-body"><div className="experience-heading"><h3>{company}</h3><span>{tag}</span></div><h4>{role}</h4><p>{desc}</p></div></article>)}</div></section>
+  <section className="section-shell qa-feature"><div><p className="section-label">{t.qaK}</p><h2>{t.qaH}</h2><p>{t.qaP}</p><span className="qa-stamp">{t.qaTag}</span></div><div className="qa-side"><span>HASHTAG</span><b>QA<span>×</span></b><small>OBSERVE · TEST · DOCUMENT</small></div></section>
+  <section className="section-shell education-section"><div><p className="section-label">{t.eduK}</p><h2>{t.eduH}</h2></div><p>{t.eduP}</p></section>
+  <section className="section-shell contact-section" id="contact"><p className="section-label">{t.contactK}</p><h2>{t.contactH}</h2><p>{t.contactP}</p><a className="button primary" href="mailto:roaaswidany@gmail.com">{t.contactBtn} ↗</a><div className="contact-links"><a href="mailto:roaaswidany@gmail.com">roaaswidany@gmail.com</a><a href="https://github.com/roaaalswidany" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/%D8%B1%D8%A4%D9%89-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D8%A7%D9%86%D9%8A-a6174533b" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></section>
+ </div>
+}

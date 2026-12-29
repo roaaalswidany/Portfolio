@@ -1,0 +1,279 @@
+﻿
+========== src/Pages/Home.jsx ==========
+import React from "react";
+import Hero from "../Components/Hero/Hero";
+import About from "./About";
+import Education from "./Education";
+import Projects from "./Projects";
+import Contact from "./Contact";
+
+const Home = () => {
+  return (
+    <div>
+      <Hero />
+      <About />
+      <Education />
+      <Projects />
+      <Contact />
+    </div>
+  );
+};
+
+export default Home;
+
+
+========== src/Components/Cards/Cards.jsx ==========
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { FaExpandArrowsAlt, FaExternalLinkAlt } from "react-icons/fa";
+import projects from "../data/data";
+import "./Cards.css";
+
+const Cards = () => {
+  const [fullscreenImage, setFullscreenImage] = useState(null);
+
+  const openFullscreen = (image) => {
+    setFullscreenImage(image);
+    document.body.style.overflow = 'hidden'; // ظٹظ…ظ†ط¹ scroll
+  };
+
+  const closeFullscreen = () => {
+    setFullscreenImage(null);
+    document.body.style.overflow = 'auto'; // ظٹط±ط¬ط¹ scroll
+  };
+
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') {
+        closeFullscreen();
+      }
+    };
+
+    if (fullscreenImage) {
+      document.addEventListener('keydown', handleEsc);
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [fullscreenImage]);
+
+  return (
+    <div className="portfolio-container" id="roaa">
+      {projects.map((project) => (
+        <div key={project.id} className="project-card">
+          <div className="project-image-container">
+            <img
+              src={project.images}
+              alt={project.title}
+              className="project-image"
+              onClick={() => openFullscreen(project.images)}
+            />
+            <div className="project-overlay">
+              <div
+                className="fullscreen-icon"
+                onClick={() => openFullscreen(project.images)}
+              >
+                <FaExpandArrowsAlt className="icon" />
+              </div>
+            </div>
+          </div>
+          <div className="project-details">
+            <div className="project-info">
+              <h3 className="project-name">{project.title}</h3>
+              <p className="project-tech">
+                {project.languages.join(" - ")}
+                {project.libraries &&  `- ${project.libraries.join(" - ")}`}
+              </p>
+            </div>
+            <Link to={`/projects/${project.id}`} className="details-link">
+              <FaExternalLinkAlt className="details-icon" />
+            </Link>
+          </div>
+        </div>
+      ))}
+
+      {fullscreenImage && (
+        <div className="fullscreen-overlay">
+          <button className="close-fullscreen-btn" onClick={closeFullscreen}>
+            âœ•
+          </button>
+          <img
+            src={fullscreenImage}
+            className="fullscreen-image"
+            alt="Fullscreen"
+            onClick={closeFullscreen} // ط§ظ„طµظˆط±ط© ظ†ظپط³ظ‡ط§ طھط؛ظ„ظ‚
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default Cards;
+
+========== src/Components/Skill/Skill.jsx ==========
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faHtml5,
+  faCss3Alt,
+  faJs,
+  faReact,
+  faGithub,
+  faFigma,
+  faBootstrap,
+  faGitAlt,
+} from "@fortawesome/free-brands-svg-icons";
+import { faDatabase, faFire, faCode, faCheckCircle, faMobileScreen } from "@fortawesome/free-solid-svg-icons";
+import "./Skill.css";
+
+const Skill = () => {
+  const skills = [
+    // Frontend
+    { icon: faHtml5, color: "#E44D26", name: "HTML5" },
+    { icon: faCss3Alt, color: "#1572B6", name: "CSS3" },
+    { icon: faJs, color: "#F7DF1E", name: "JavaScript" },
+    { icon: faReact, color: "#61DAFB", name: "React.js" },
+    { icon: faCode, color: "#3178C6", name: "TypeScript" },
+    { icon: faReact, color: "#000000", name: "Next.js" },
+    { icon: faCode, color: "#764ABC", name: "Redux" },
+    { icon: faCode, color: "#764ABC", name: "Redux Toolkit" },
+    { icon: faCss3Alt, color: "#06B6D4", name: "Tailwind CSS" },
+    { icon: faBootstrap, color: "#7952B3", name: "Bootstrap" },
+    { icon: faMobileScreen, color: "#25A55F", name: "Responsive Design" },
+    
+    // Backend & Tools
+    { icon: faGitAlt, color: "#F05032", name: "Git" },
+    { icon: faGithub, color: "#181717", name: "GitHub" },
+    { icon: faCheckCircle, color: "#000000", name: "Vercel" },
+    { icon: faFire, color: "#FFCA28", name: "Firebase" },
+    { icon: faDatabase, color: "#4479A1", name: "MySQL" },
+    { icon: faDatabase, color: "#336791", name: "PostgreSQL" },
+    { icon: faDatabase, color: "#47A248", name: "MongoDB" },
+    { icon: faDatabase, color: "#2D3748", name: "Prisma" },
+    { icon: faCheckCircle, color: "#FF6B6B", name: "Problem Solving" },
+    { icon: faFigma, color: "#F24E1E", name: "Figma" },
+  ];
+
+  return (
+    <div className="skills_grid" id="roaa">
+      {skills.map((skill, index) => (
+        <div
+          key={index}
+          className="skill_item"
+          style={{ "--icon-color": skill.color }}
+          title={skill.name}
+        >
+          <FontAwesomeIcon icon={skill.icon} className="skill_icon" beatFade />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default Skill;
+
+========== src/Components/Footer/Footer.jsx ==========
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faLinkedin,
+  faGithub,
+  faInstagram,
+  faFacebook,
+} from "@fortawesome/free-brands-svg-icons";
+import "./Footer.css";
+
+const Footer = () => {
+  return (
+    <div className="footer_container">
+      <footer className="footer">
+        <div className="footer_content">
+          <p className="footer_text">@ 2024. All Rights Reserved</p>
+          <p>Develpoment by Roaa</p>
+          <div className="footer_social">
+            <a
+              aria-label="Roaa's LinkedIn"
+              className="footer_social_link linkedin"
+              href="https://www.linkedin.com/in/%D8%B1%D8%A4%D9%89-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D8%A7%D9%86%D9%8A-a6174533b"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FontAwesomeIcon icon={faLinkedin} size="2x" />
+            </a>
+            <a
+              aria-label="Roaa's GitHub"
+              className="footer_social_link github"
+              href="https://github.com/roaaalswidany"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FontAwesomeIcon icon={faGithub} size="2x" />
+            </a>
+            <a
+              aria-label="Roaa's Instagram"
+              className="footer_social_link instagram"
+              href="https://www.instagram.com/16ra24?igsh=MXh4c2trbmQxODdsbQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FontAwesomeIcon icon={faInstagram} size="2x" />
+            </a>
+            <a
+              aria-label="Roaa's Facebook"
+              className="footer_social_link facebook"
+              href="https://www.facebook.com/roaa.alswidany?mibextid=ZbWKwL"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FontAwesomeIcon icon={faFacebook} size="2x" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Footer;
+
+
+========== src/main.jsx ==========
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+import { BrowserRouter } from "react-router-dom";
+
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+========== index.html ==========
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6182EZVHHE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6182EZVHHE');
+</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+

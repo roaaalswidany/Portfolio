@@ -1,0 +1,13 @@
+import { useState } from "react";
+import "./NavBar.css";
+
+export default function Navbar({ language, onLanguageChange }) {
+  const [open,setOpen]=useState(false);
+  const ar=language==="ar";
+  const links=ar?[["عنّي","#about"],["المهارات","#capabilities"],["المشاريع","#work"],["الخبرة","#experience"],["تواصل","#contact"]]:[["About","#about"],["Capabilities","#capabilities"],["Work","#work"],["Experience","#experience"],["Contact","#contact"]];
+  return <header className="site-header"><div className="nav-wrap">
+    <a className="brand-mark" href="#top" aria-label="Roaa home">R<span>.</span></a>
+    <nav className={`nav-links ${open?"is-open":""}`} aria-label="Main navigation">{links.map(([label,href])=><a key={href} href={href} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
+    <div className="nav-actions"><span className="availability"><i/>{ar?"متاحة للفرص":"OPEN TO OPPORTUNITIES"}</span><button className="language-switch" onClick={()=>onLanguageChange(ar?"en":"ar")}>{ar?"EN":"عربي"}</button><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-label="Toggle navigation">{open?"×":"☰"}</button></div>
+  </div></header>;
+}
