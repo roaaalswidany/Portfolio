@@ -42,12 +42,12 @@ export default function Projects({ language = "en" }) {
 
           <div className="project-card-links">
             {hasLive && (
-              <a href={p.link.trim()} target="_blank" rel="noopener noreferrer" className="project-link">
+              <a href={p.link.trim()} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`Live demo of ${p.title}`}>
                 Live ↗
               </a>
             )}
             {p.repo && (
-              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="project-link">
+              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`Source code of ${p.title}`}>
                 Code ↗
               </a>
             )}

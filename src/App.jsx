@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./Components/NavBar/NavBar";
 import Home from "./Pages/Home";
 import Footer from "./Components/Footer/Footer";
@@ -24,6 +25,7 @@ export default function App() {
       </main>
       <Footer language={language} />
       <BackToTop />
+      <Analytics />
     </div>
   );
 }
