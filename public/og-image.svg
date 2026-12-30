@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fafaf7"/>
+  
+  <!-- Top right green accent -->
+  <circle cx="1100" cy="100" r="300" fill="#166534" opacity="0.06"/>
+  
+  <!-- RA logo mark -->
+  <rect x="80" y="80" width="72" height="72" rx="14" fill="#166534"/>
+  <text x="116" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#fafaf7" font-weight="500">RA</text>
+  
+  <!-- Name -->
+  <text x="168" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#0a0f0a" letter-spacing="-0.5">Roaa Alswidany</text>
+  
+  <!-- Main headline -->
+  <text x="80" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="88" fill="#0a0f0a" letter-spacing="-2">Hi, I'm</text>
+  <text x="340" y="320" font-family="Georgia, 'Times New Roman', serif" font-size="88" fill="#166534" font-style="italic" letter-spacing="-2">Roaa</text>
+  <text x="80" y="430" font-family="Georgia, 'Times New Roman', serif" font-size="88" fill="#0a0f0a" letter-spacing="-2">I build products</text>
+  <text x="80" y="540" font-family="Georgia, 'Times New Roman', serif" font-size="88" fill="#0a0f0a" letter-spacing="-2">that work.</text>
+  
+  <!-- Bottom meta -->
+  <text x="80" y="600" font-family="monospace" font-size="20" fill="#57534e" letter-spacing="1">FULL-STACK  ·  QA  ·  DEVOPS</text>
+  <text x="1120" y="600" text-anchor="end" font-family="monospace" font-size="20" fill="#166534" letter-spacing="1">portfolio-rose-zeta-25.vercel.app</text>
+</svg>

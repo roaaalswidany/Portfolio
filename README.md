@@ -1,4 +1,4 @@
-﻿# Roaa Alswidany - Portfolio
+# Roaa Alswidany - Portfolio
 
 Personal portfolio showcasing full-stack, QA, and DevOps work.
 
@@ -113,3 +113,15 @@ Light and dark palettes live in `:root` and `[data-theme="dark"]`.
 ## License
 
 Personal project - content and design (c) Roaa Alswidany. Code available for reference.
+
+## Design details
+
+- **Typography**: Instrument Serif (headings) + Inter (body) + JetBrains Mono (technical) + IBM Plex Sans Arabic (RTL)
+- **Color system**: Emerald Editorial — light (#fafaf7 bg) and dark (#0a0f0a bg), green accent (#166534 / #4ade80)
+- **Editorial touches**: section numbering (01/02/03/04), subtle grain texture, italic accents in headings
+- **Hero**: typographic — no profile photo, large serif headline, technology chips, social links
+- **Projects**: featured split (3 highlighted cards) + more work (6 cards)
+- **Back to top** button appears on scroll
+- **404 page**: custom, matches site design
+- **Open Graph image**: `public/og-image.svg` (1200×630) — appears when sharing on social
+- **Accessibility**: keyboard nav, focus rings, reduced-motion respect, aria labels

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — Roaa Alswidany</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Inter",-apple-system,sans-serif;
+      background:#fafaf7;color:#0a0f0a;
+      display:flex;align-items:center;justify-content:center;
+      padding:2rem;line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+    .wrap{max-width:36rem;text-align:center}
+    .num{
+      font-family:"JetBrains Mono",monospace;
+      font-size:.875rem;font-weight:500;
+      color:#166534;letter-spacing:.12em;
+      text-transform:uppercase;margin-bottom:1.5rem;
+    }
+    h1{
+      font-family:"Instrument Serif",Georgia,serif;
+      font-size:clamp(3rem,10vw,5.5rem);
+      font-weight:400;line-height:1;letter-spacing:-.03em;
+      margin-bottom:1.5rem;
+    }
+    h1 em{font-style:italic;color:#166534}
+    p{color:#57534e;font-size:1.125rem;margin-bottom:2rem;max-width:28rem;margin-left:auto;margin-right:auto}
+    a{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.75rem 1.5rem;font-size:.875rem;font-weight:500;
+      background:#166534;color:#fafaf7;border-radius:9999px;
+      text-decoration:none;
+      transition:background-color .25s ease,transform .25s ease;
+    }
+    a:hover{background:#15803d;transform:translateY(-1px)}
+    @media (prefers-color-scheme: dark){
+      body{background:#0a0f0a;color:#f0f0eb}
+      h1 em{color:#4ade80}
+      p{color:#a8a29e}
+      a{background:#4ade80;color:#0a0f0a}
+      a:hover{background:#22c55e}
+      .num{color:#4ade80}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="num">404 / Not found</p>
+    <h1>This page <em>doesn&rsquo;t</em> exist.</h1>
+    <p>The page you&rsquo;re looking for was moved, renamed, or never existed. Let&rsquo;s get you back to the portfolio.</p>
+    <a href="/">← Back to home</a>
+  </div>
+</body>
+</html>

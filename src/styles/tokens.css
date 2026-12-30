@@ -91,3 +91,17 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
 }
+/* ---------- Text rendering refinement ---------- */
+body {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga", "calt";
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ---------- Tabular numbers for mono text ---------- */
+.mono, .section-number, .education-period, .project-card-tag {
+  font-variant-numeric: tabular-nums;
+}
