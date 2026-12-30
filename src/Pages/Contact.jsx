@@ -1,146 +1,156 @@
-import React, { useState } from "react";
-import emailjs from '@emailjs/browser';
-import phoneIcon from "../assets/image/phone.svg";
-import emailIcon from "../assets/image/email.svg";
-import locationIcon from "../assets/image/address.svg";
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
+import { FiMail, FiPhone, FiMapPin } from "react-icons/fi";
+import content from "../data/content.js";
 import "./Contact.css";
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
+const EMAILJS_SERVICE_ID = "service_rvuh36h";
+const EMAILJS_TEMPLATE_ID = "template_q2ldr2a";
+const EMAILJS_PUBLIC_KEY = "Zk5wxb3_YgbU9hKEc";
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+export default function Contact({ language = "en" }) {
+  const t = content[language] || content.en;
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [status, setStatus] = useState("idle");
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
+    setStatus("sending");
     try {
       await emailjs.send(
-        'service_rvuh36h',      
-        'template_q2ldr2a',   
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
         {
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
-          message: formData.message
+          message: formData.message,
         },
-        'Zk5wxb3_YgbU9hKEc'       
+        EMAILJS_PUBLIC_KEY
       );
-
-      alert("Message sent successfully! I'll contact you soon.");
-      setFormData({ name: '', email: '', phone: '', message: '' });
-      
-    } catch (error) {
-      console.log(error)
-      alert("Error sending message. Please try again.");
-    } finally {
-      setIsSubmitting(false);
+      setStatus("success");
+      setFormData({ name: "", email: "", phone: "", message: "" });
+    } catch (err) {
+      console.error("EmailJS error:", err);
+      setStatus("error");
     }
   };
 
   return (
-    <section id="contact" className="roaa">
+    <section id="contact" className="section contact">
       <div className="container">
-        <div className="contact-wrapper">
-          <div className="contact-header">
-            <h5>Contact</h5>
-            <h1>
-              Let's Discuss Your <span>Project</span>
-            </h1>
+        <h2 className="contact-title">{t.contactH}</h2>
+        <p className="contact-subtitle">{t.contactP}</p>
+
+        <div className="contact-grid">
+          <div className="contact-info">
+            <a href="mailto:roaaswidany@gmail.com" className="contact-info-item">
+              <span className="contact-info-icon"><FiMail size={18} /></span>
+              <span className="contact-info-body">
+                <span className="contact-info-label">Email</span>
+                <span className="contact-info-value">roaaswidany@gmail.com</span>
+              </span>
+            </a>
+
+            <a href="tel:+963983398579" className="contact-info-item">
+              <span className="contact-info-icon"><FiPhone size={18} /></span>
+              <span className="contact-info-body">
+                <span className="contact-info-label">Phone</span>
+                <span className="contact-info-value">+963 983 398 579</span>
+              </span>
+            </a>
+
+            <div className="contact-info-item">
+              <span className="contact-info-icon"><FiMapPin size={18} /></span>
+              <span className="contact-info-body">
+                <span className="contact-info-label">Location</span>
+                <span className="contact-info-value">Daraa, Syria</span>
+              </span>
+            </div>
           </div>
 
-          <div className="contact-content">
-            <div className="contact-info">
-              <div className="info-item">
-                <div className="icon-box">
-                  <img src={phoneIcon} alt="phone" />
-                </div>
-                <div className="info-text">
-                  <p>Call me</p>
-                  <span>+963983398579</span>
-                </div>
-              </div>
-
-              <div className="info-item">
-                <div className="icon-box">
-                  <img src={emailIcon} alt="email" />
-                </div>
-                <div className="info-text">
-                  <p>Email me</p>
-                  <span>roaaswidany@gmail.com</span>
-                </div>
-              </div>
-
-              <div className="info-item">
-                <div className="icon-box">
-                  <img src={locationIcon} alt="address" />
-                </div>
-                <div className="info-text">
-                  <p>Address</p>
-                  <span>Daraa, Syria</span>
-                </div>
-              </div>
+          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <div className="contact-field">
+              <label htmlFor="contact-name">Name</label>
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                placeholder="Your full name"
+                autoComplete="name"
+              />
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="input-group">
-                <input 
-                  type="text" 
-                  name="name"
-                  placeholder="Full name" 
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                />
-                <input 
-                  type="email" 
+            <div className="contact-row">
+              <div className="contact-field">
+                <label htmlFor="contact-email">Email</label>
+                <input
+                  id="contact-email"
+                  type="email"
                   name="email"
-                  placeholder="Your email" 
                   value={formData.email}
                   onChange={handleChange}
                   required
+                  placeholder="you@example.com"
+                  autoComplete="email"
                 />
               </div>
-              <input 
-                type="tel" 
-                name="phone"
-                placeholder="Phone number" 
-                value={formData.phone}
-                onChange={handleChange}
-              />
-              <textarea 
+
+              <div className="contact-field">
+                <label htmlFor="contact-phone">Phone (optional)</label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="+963 ..."
+                  autoComplete="tel"
+                />
+              </div>
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea
+                id="contact-message"
                 name="message"
-                placeholder="Message" 
                 rows="5"
                 value={formData.message}
                 onChange={handleChange}
                 required
-              ></textarea>
-              <button 
-                type="submit" 
-                className="send-btn"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </button>
-            </form>
-          </div>
+                placeholder="Tell me about your project or idea..."
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="contact-submit"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? "Sending..." : "Send message"}
+            </button>
+
+            {status === "success" && (
+              <p className="contact-status contact-status-success" role="status">
+                Message sent. I will get back to you soon.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="contact-status contact-status-error" role="alert">
+                Could not send. Please try again or email me directly.
+              </p>
+            )}
+          </form>
         </div>
       </div>
     </section>
   );
-};
-
-export default Contact;
+}
