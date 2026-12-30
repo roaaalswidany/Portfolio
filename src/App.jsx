@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Navbar from "./Components/NavBar/NavBar";
 import Home from "./Pages/Home";
 import Footer from "./Components/Footer/Footer";
+import BackToTop from "./Components/BackToTop.jsx";
 import "./App.css";
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Home language={language} />
       </main>
       <Footer language={language} />
+      <BackToTop />
     </div>
   );
 }

@@ -97,3 +97,14 @@ body::before {
     scroll-behavior: auto !important;
   }
 }
+/* ---------- Section number (editorial) ---------- */
+.section-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-4);
+  line-height: 1;
+}

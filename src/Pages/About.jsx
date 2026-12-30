@@ -3,10 +3,12 @@ import "./About.css";
 
 export default function About({ language = "en" }) {
   const t = content[language] || content.en;
+  const isAr = language === "ar";
   return (
     <section id="about" className="section about">
       <div className="container">
         <header className="about-header">
+          <p className="section-number">01 / {isAr ? "نبذة" : "About"}</p>
           <h2 className="about-title">{t.aboutH}</h2>
           <p className="about-text">{t.aboutP}</p>
         </header>

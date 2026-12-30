@@ -3,9 +3,11 @@ import "./Education.css";
 
 export default function Education({ language = "en" }) {
   const t = content[language] || content.en;
+  const isAr = language === "ar";
   return (
     <section id="experience" className="section education">
       <div className="container">
+        <p className="section-number">02 / {isAr ? "الخبرة" : "Experience"}</p>
         <h2 className="education-title">{t.expH}</h2>
 
         <div className="education-timeline">
