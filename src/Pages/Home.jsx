@@ -7,7 +7,7 @@ import Contact from "./Contact";
 export default function Home({ language = "en" }) {
   return (
     <>
-      <Hero />
+      <Hero language={language} />
       <About language={language} />
       <Education language={language} />
       <Projects language={language} />
