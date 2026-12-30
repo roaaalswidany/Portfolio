@@ -69,7 +69,7 @@ export default function Contact({ language = "en" }) {
               <span className="contact-info-icon"><FiMapPin size={18} /></span>
               <span className="contact-info-body">
                 <span className="contact-info-label">Location</span>
-                <span className="contact-info-value">Daraa, Syria</span>
+                <span className="contact-info-value">Syria</span>
               </span>
             </div>
           </div>

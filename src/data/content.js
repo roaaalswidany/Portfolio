@@ -32,6 +32,13 @@ export default {
     expH: "Experience",
     roles: [
       [
+        "2026 — Present",
+        "HASHTAG",
+        "QA Testing & Product Experience Review",
+        "Reviewed admin and client portal workflows, tested functional behavior, documented visible issues with evidence, and prepared UX improvement recommendations. Work included dashboard counters, invitations, client journeys, and accessibility observations.",
+        "QA",
+      ],
+      [
         "June 2026 — Present",
         "SharafAI",
         "Research & Expert Recruitment Team Lead",
@@ -64,7 +71,6 @@ export default {
     certs: [
       "Frontend Development Training Certificate — Vica",
       "SharafAI Participation & Contribution — 2026",
-      "Completed 'From Code to Cloud' LinkedIn content series (20 posts)",
       "Practical full-stack applications deployed to production",
     ],
 
@@ -85,7 +91,7 @@ export default {
 
     aboutH: "أبني منتجات، لا شاشات فقط.",
     aboutP:
-      "أنا مهندسة برمجيات وطالبة هندسة معلوماتية، أركّز على تطوير Full Stack و DevOps وجودة البرمجيات. تشمل خبرتي بناء تطبيقات الويب باستخدام React و Next.js، وتصميم REST APIs بـ Node.js و Express، والعمل مع قواعد البيانات العلائقية وNoSQL. إلى جانب التطوير، أعمل على بناء مهارات عملية في Docker و Linux وخطوط CI/CD والاختبار الآلي وسير عمل النشر. أؤمن أن البرمجيات الجيدة تتجاوز كتابة الكود — فهي تحتاج فهم المعمارية والحفاظ على الجودة وحل مشكلات حقيقية وتقديم تطبيقات موثوقة. أتعلّم باستمرار وأبحث عن فرص للنمو كمطوّرة Full Stack مع تعميق خبرتي في DevOps وهندسة البرمجيات.",
+      "أنا مهندسة برمجيات وطالبة هندسة معلوماتية، أركّز على تطوير Full Stack و DevOps وجودة البرمجيات. تشمل خبرتي بناء تطبيقات الويب باستخدام React و Next.js، وتصميم REST APIs بـ Node.js و Express، والعمل مع قواعد البيانات العلائقية وNoSQL. إلى جانب التطوير، أعمل على بناء مهارات عملية في Docker و Linux وخطوط CI/CD والاختبار الآلي وسير عمل النشر. أؤمن أن البرمجيات الجيدة تتجاوز كتابة الكود فهي تحتاج فهم المعمارية والحفاظ على الجودة وحل مشكلات حقيقية وتقديم تطبيقات موثوقة. أتعلّم باستمرار وأبحث عن فرص للنمو كمطوّرة Full Stack مع تعميق خبرتي في DevOps وهندسة البرمجيات.",
 
     capH: "المهارات التقنية",
     caps: [
@@ -110,6 +116,13 @@ export default {
 
     expH: "الخبرة",
     roles: [
+      [
+        "2026 — الآن",
+        "HASHTAG",
+        "اختبار QA ومراجعة تجربة المنتج",
+        "مراجعة تدفقات لوحة الإدارة وبوابة العملاء، واختبار السلوك الوظيفي، وتوثيق المشكلات الظاهرة بالأدلة، وإعداد توصيات تحسين UX. شمل العمل عدادات لوحة التحكم والدعوات ورحلات العملاء وملاحظات إمكانية الوصول.",
+        "QA",
+      ],
       [
         "يونيو 2026 — الآن",
         "SharafAI",
@@ -143,7 +156,6 @@ export default {
     certs: [
       "شهادة تدريب تطوير الواجهات الأمامية — Vica",
       "شهادة مشاركة وإسهام — SharafAI، 2026",
-      "إكمال سلسلة محتوى LinkedIn بعنوان 'From Code to Cloud' (20 منشوراً)",
       "تطبيقات Full Stack عملية منشورة على الإنتاج",
     ],
 

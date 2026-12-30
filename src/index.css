@@ -108,3 +108,9 @@ body::before {
   margin-bottom: var(--space-4);
   line-height: 1;
 }
+/* ---------- Subtle dot pattern for depth ---------- */
+body {
+  background-image: radial-gradient(circle at 1px 1px, rgba(22, 101, 52, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-attachment: fixed;
+}
