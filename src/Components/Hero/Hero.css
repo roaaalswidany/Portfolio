@@ -12,11 +12,11 @@
 .hero::before {
   content: "";
   position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle, var(--color-accent-subtle) 0%, transparent 70%);
+  top: -25%;
+  right: -15%;
+  width: 50rem;
+  height: 50rem;
+  background: radial-gradient(circle, var(--color-accent-subtle) 0%, transparent 65%);
   pointer-events: none;
   z-index: 0;
 }

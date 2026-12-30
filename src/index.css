@@ -8,6 +8,7 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+
 body {
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -19,7 +20,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-base), color var(--transition-base);
 }
-
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -108,8 +108,12 @@ body::before {
   margin-bottom: var(--space-4);
   line-height: 1;
 }
-/* ---------- Subtle dot pattern for depth ---------- */
-body {
+/* ---------- Dark mode: restore original state (before light refresh) ---------- */
+[data-theme="dark"] main > section:nth-of-type(even) {
+  background-color: transparent;
+}
+
+[data-theme="dark"] body {
   background-image: radial-gradient(circle at 1px 1px, rgba(22, 101, 52, 0.06) 1px, transparent 0);
   background-size: 28px 28px;
   background-attachment: fixed;
