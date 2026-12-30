@@ -1,4 +1,4 @@
-import content from "../data/content.js";
+import content from "../../data/content.js";
 import "./Hero.css";
 
 export default function Hero({ language = "en" }) {
