@@ -1,6 +1,7 @@
 import { useState } from "react";
 import content from "../data/content.js";
 import projects from "../Components/data/data.jsx";
+import ProjectModal from "../Components/ProjectModal.jsx";
 import "./Projects.css";
 
 const PAGE_SIZE = 6;
@@ -9,6 +10,7 @@ export default function Projects({ language = "en" }) {
   const t = content[language] || content.en;
   const isAr = language === "ar";
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
@@ -52,6 +54,14 @@ export default function Projects({ language = "en" }) {
           )}
 
           <div className="project-card-links">
+            <button
+              type="button"
+              className="project-link project-link-btn"
+              onClick={() => setSelectedProject(p)}
+              aria-label={"Read more about " + p.title}
+            >
+              {isAr ? "اقرأ المزيد" : "Read more"} →
+            </button>
             {hasLive && (
               <a
                 href={p.link.trim()}
@@ -114,6 +124,14 @@ export default function Projects({ language = "en" }) {
           </>
         )}
       </div>
+
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          language={language}
+        />
+      )}
     </section>
   );
 }

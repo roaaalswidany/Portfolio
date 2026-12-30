@@ -1,6 +1,6 @@
 export default {
   en: {
-    availability: "OPEN TO JUNIOR & INTERNSHIP OPPORTUNITIES",
+    availability: "OPEN TO OPPORTUNITIES & INTERNSHIPS",
     cv: "Download CV",
     heroRole: "Software Engineer · Full Stack Developer · DevOps Enthusiast",
 
@@ -85,7 +85,7 @@ export default {
   },
 
   ar: {
-    availability: "متاحة لفرص Junior والتدريب",
+    availability: "متاحة للفرص والتدريب",
     cv: "تحميل السيرة الذاتية",
     heroRole: "مهندسة برمجيات · مطوّرة Full Stack · DevOps",
 

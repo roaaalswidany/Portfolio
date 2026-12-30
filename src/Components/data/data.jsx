@@ -16,7 +16,21 @@ const projects = [
     featured: true,
     images: "/projects/eduspark-home.webp",
     description:
-      "Full-stack graduation project combining a Learning Management System with a freelance marketplace: role-based authentication, courses and quizzes, certificate generation, real-time messaging via Socket.IO, file uploads via MinIO, multilingual support, and gamification.",
+      "Full-stack graduation project combining a Learning Management System with a freelance marketplace — role-based access, courses and quizzes, certificate generation, real-time messaging, file uploads, multilingual support, and gamification.",
+    longDescription:
+      "EduSpark is a full-stack platform that combines a Learning Management System (LMS) with a freelance marketplace, allowing users to learn, earn certificates, offer services, and collaborate through an integrated digital environment. The platform supports student-to-creator progression based on achievement, and provides a complete ecosystem for both learning and freelancing.",
+    highlights: [
+      "Role-based authentication and authorization",
+      "Courses, quizzes, and certificate generation",
+      "Student-to-Creator role progression based on achievement",
+      "Freelance services and order management",
+      "Real-time messaging using Socket.IO",
+      "File uploads using MinIO",
+      "Multilingual support",
+      "Gamification and XP tracking",
+    ],
+    contribution:
+      "Full-stack development, application architecture, authentication, database integration, real-time communication, and feature implementation.",
     framework: ["Next.js", "TypeScript"],
     languages: ["Prisma", "PostgreSQL", "Socket.IO", "MinIO", "JWT"],
     link: "https://edu-spark-work-space.vercel.app/",
@@ -32,6 +46,22 @@ const projects = [
     images: "/projects/taskflow-dashboard.webp",
     description:
       "Deployed full-stack task manager with JWT authentication, CRUD workflows, PostgreSQL persistence via Prisma, automated API tests, GitHub Actions CI pipeline, Docker Compose orchestration, and cloud deployment.",
+    longDescription:
+      "TaskFlow is a task management application designed to help users organize their work, manage tasks, and track progress through an interactive dashboard. The project emphasizes DevOps practices with containerization, CI/CD automation, and cloud deployment.",
+    highlights: [
+      "User registration and JWT authentication",
+      "Secure, user-specific task management",
+      "Create, update, delete, and retrieve tasks",
+      "Task status management",
+      "Dashboard statistics and task filtering",
+      "Input validation and error handling",
+      "Automated API testing",
+      "CI pipeline using GitHub Actions",
+      "Docker multi-stage build and Compose orchestration",
+      "Cloud deployment with environment configuration",
+    ],
+    contribution:
+      "Designed and implemented the backend API, database integration, authentication, automated tests, CI workflow, containerization, and deployment setup.",
     framework: ["Next.js", "TypeScript", "Node.js"],
     languages: ["Express", "PostgreSQL", "Prisma", "Docker", "GitHub Actions"],
     link: "https://taskflow-frontend-sable-kappa.vercel.app/",
