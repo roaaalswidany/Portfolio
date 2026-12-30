@@ -43,7 +43,7 @@ export default function Contact({ language = "en" }) {
   return (
     <section id="contact" className="section contact">
       <div className="container">
-        <p className="section-number">04 / {language === "ar" ? "التواصل" : "Contact"}</p>
+        <p className="section-number">06 / {language === "ar" ? "التواصل" : "Contact"}</p>
         <h2 className="contact-title">{t.contactH}</h2>
         <p className="contact-subtitle">{t.contactP}</p>
 

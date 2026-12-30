@@ -58,3 +58,41 @@
   color: var(--color-text-muted);
   line-height: 1.6;
 }
+/* ---------- What I Bring ---------- */
+.about-bring {
+  margin-top: var(--space-16);
+}
+
+.about-bring-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .about-bring-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.about-bring-item {
+  position: relative;
+  padding-inline-start: var(--space-6);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.about-bring-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.7em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}

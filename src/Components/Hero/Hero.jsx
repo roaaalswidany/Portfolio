@@ -1,11 +1,17 @@
 import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import content from "../../data/content.js";
 import "./Hero.css";
 
 const socials = [
   { href: "https://github.com/roaaalswidany", label: "GitHub", Icon: FiGithub },
-  { href: "https://www.linkedin.com/in/roaa-alswidany", label: "LinkedIn", Icon: FiLinkedin },
+  {
+    href: "https://www.linkedin.com/in/%D8%B1%D8%A4%D9%89-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%AF%D8%A7%D9%86%D9%8A-a6174533b",
+    label: "LinkedIn",
+    Icon: FiLinkedin,
+  },
   { href: "mailto:roaaswidany@gmail.com", label: "Email", Icon: FiMail },
+  { href: "https://wa.me/qr/6DQBNIYBIUM4F1?s=p", label: "WhatsApp", Icon: FaWhatsapp },
 ];
 
 export default function Hero({ language = "en" }) {
@@ -37,9 +43,7 @@ export default function Hero({ language = "en" }) {
         </h1>
 
         <p className="hero-subtitle">
-          {isAr
-            ? "مطوّرة Full-Stack · مهندسة جودة · ممارسة DevOps."
-            : "Full-Stack Developer · QA Engineer · DevOps practitioner."}
+          {t.heroRole}
           <br />
           {isAr
             ? "أنظر إلى المنتج كاملاً، لا إلى الشاشة فقط."

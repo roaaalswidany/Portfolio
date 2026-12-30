@@ -24,6 +24,17 @@ export default function About({ language = "en" }) {
             ))}
           </div>
         </div>
+
+        <div className="about-bring">
+          <h3 className="about-caps-title">{t.bringH}</h3>
+          <ul className="about-bring-list">
+            {t.bring.map((item, i) => (
+              <li key={i} className="about-bring-item">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
