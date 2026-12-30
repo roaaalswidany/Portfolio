@@ -1,103 +1,100 @@
-import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faSun,
-  faMoon,
-  faBars,
-  faXmark,
-} from "@fortawesome/free-solid-svg-icons";
+import { useState, useEffect } from "react";
+import { FiSun, FiMoon, FiMenu, FiX } from "react-icons/fi";
 import "./NavBar.css";
 
-const Navbar = ({ toggleTheme, theme }) => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const location = useLocation();
-  const currentPath = location.pathname.split("/")[1] || "home";
+const navLinks = [
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+];
 
-  const links = [
-    { id: "home", text: "Home", path: "/" },
-    { id: "aboutMe", text: "About me", path: "/aboutMe" },
-    { id: "education", text: "Education", path: "/education" },
-    { id: "projects", text: "Projects", path: "/projects" },
-    { id: "contact", text: "Contact", path: "/contact" },
-  ];
+export default function Navbar({ language = "en", onLanguageChange }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof document === "undefined") return "light";
+    return document.documentElement.getAttribute("data-theme") || "light";
+  });
 
-  const closeSidebar = () => setIsSidebarOpen(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+  const toggleLanguage = () => {
+    if (onLanguageChange) onLanguageChange(language === "en" ? "ar" : "en");
+  };
+
+  const headerClass = "navbar" + (scrolled ? " navbar-scrolled" : "");
 
   return (
-    <nav
-      id="roaa"
-      className="navbar"
-      style={{
-        "--navbar-bg": theme == "light" ? "#ffffff" : "#000000",
-        "--navbar-text": theme == "light" ? "#000000" : "#ffffff",
-      }}
-    >
-      <Link to="/" className="navbar_logo">
-        Roaa
-      </Link>
+    <header className={headerClass}>
+      <div className="navbar-container">
+        <a href="#top" className="navbar-logo" aria-label="Home">
+          <span className="navbar-logo-mark">RA</span>
+          <span className="navbar-logo-text">Roaa Alswidany</span>
+        </a>
 
-      <ul className="navbar_links">
-        {links.map((link) => (
-          <li key={link.id}>
-            <Link
-              to={link.path}
-              className={currentPath == link.id ? "active" : ""}
-            >
-              {link.text}
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      <button
-        className="navbar_menu-btn"
-        onClick={() => setIsSidebarOpen(true)}
-        style={{
-          backgroundColor: theme == "light" ? "#ffffff" : "#1a1a1a",
-          color: theme == "light" ? "#000" : "#fff",
-        }}
-      >
-        <FontAwesomeIcon icon={faBars} />
-      </button>
-
-      <button
-        onClick={toggleTheme}
-        aria-label="Toggle Theme"
-        className="theme-toggle-btn"
-      >
-        <FontAwesomeIcon icon={theme == "light" ? faMoon : faSun} />
-      </button>
-      <div
-        className={`sidebar ${isSidebarOpen ? "show" : ""}`}
-        style={{
-          backgroundColor: theme == "light" ? "#ffffff" : "#1a1a1a",
-          color: theme == "light" ? "#000" : "#fff",
-        }}
-      >
-        <button className="sidebar_close-btn" onClick={closeSidebar}>
-          <FontAwesomeIcon icon={faXmark} />
-        </button>
-
-        <ul className="sidebar_links">
-          {links.map((link) => (
-            <li key={link.id} onClick={closeSidebar}>
-              <Link
-                to={link.path}
-                className={currentPath == link.id ? "active" : ""}
-                style={{
-                  color: theme == "light" ? "#000" : "#fff",
-                }}
-              >
-                {link.text}
-              </Link>
-            </li>
+        <nav className="navbar-links" aria-label="Main navigation">
+          {navLinks.map((link) => (
+            <a key={link.id} href={"#" + link.id} className="navbar-link">
+              {link.label}
+            </a>
           ))}
-        </ul>
-      </div>
-      {isSidebarOpen && <div className="overlay" onClick={closeSidebar} />}
-    </nav>
-  );
-};
+        </nav>
 
-export default Navbar;
+        <div className="navbar-controls">
+          <button
+            onClick={toggleLanguage}
+            className="navbar-icon-btn"
+            aria-label="Toggle language"
+            title="Toggle language"
+          >
+            {language === "en" ? "ع" : "EN"}
+          </button>
+
+          <button
+            onClick={toggleTheme}
+            className="navbar-icon-btn"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
+          </button>
+
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="navbar-icon-btn navbar-menu-btn"
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav className="navbar-mobile" aria-label="Mobile navigation">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={"#" + link.id}
+              className="navbar-mobile-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}

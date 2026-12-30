@@ -1,40 +1,44 @@
-import React from "react";
-import profile from "../../assets/image/profile.jpg";
-import cv from "../../assets/cv.pdf"
 import "./Hero.css";
 
-const Hero = () => {
+export default function Hero() {
   return (
-    <section id="heroSection" className="roaa">
-      <div className="hero-wave top" />
-      <div className="hero-wave bottom" />
+    <section id="top" className="hero">
+      <div className="container hero-container">
+        <p className="hero-eyebrow">
+          <span className="hero-dot" aria-hidden="true" />
+          Available for new opportunities
+        </p>
 
-      <div className="container">
-        <div className="hero">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <p>
-                HEY! <span>I’m Roaa,</span>
-              </p>
-              <span>Full-Stack Developer</span>
-            </h1>
+        <h1 className="hero-title">
+          Hi, I&apos;m <em>Roaa</em>.
+          <br />
+          I build products that work.
+        </h1>
 
-            <p className="hero-subtext">
-              Where technical precision meets creative personal touch.
-            </p>
+        <p className="hero-subtitle">
+          Full-Stack Developer · QA Engineer · DevOps practitioner.
+          <br />
+          I look at the product, not just the screen.
+        </p>
 
-            <a href={cv} download className="hero-cta">
-              Download CV
-            </a>
-          </div>
-
-          <div className="profile-frame">
-            <img src={profile} alt="Roaa's Profile" />
-          </div>
+        <div className="hero-actions">
+          <a href="#work" className="hero-btn hero-btn-primary">
+            View my work
+          </a>
+          <a href="/cv.pdf" download className="hero-btn hero-btn-secondary">
+            Download CV
+          </a>
         </div>
+
+        <ul className="hero-stack" aria-label="Core technologies">
+          <li>React</li>
+          <li>Next.js</li>
+          <li>TypeScript</li>
+          <li>Node.js</li>
+          <li>PostgreSQL</li>
+          <li>Docker</li>
+        </ul>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
